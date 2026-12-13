@@ -3,14 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   CalendarDays,
-  LayoutDashboard,
   RefreshCw,
-  Settings,
-  ShoppingBag,
-  Package,
-  WalletCards,
   ChevronDown,
 } from "lucide-react";
+import { Sidebar } from "@/components/Sidebar";
 
 import {
   MonthlyChart,
@@ -65,29 +61,11 @@ function formatDate(date: Date) {
 }
 
 function ds() {
-  const now = new Date();
-
-  // Tanggal 1 pada bulan sebelumnya
-  return formatDate(
-    new Date(
-      now.getFullYear(),
-      now.getMonth() - 1,
-      1
-    )
-  );
+  return "2026-09-01";
 }
 
 function de() {
-  const now = new Date();
-
-  // Hari terakhir pada bulan sebelumnya
-  return formatDate(
-    new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      0
-    )
-  );
+  return "2026-09-30";
 }
 
 export default function Home() {
@@ -187,53 +165,7 @@ export default function Home() {
   return (
     <main className="shell">
       {/* SIDEBAR */}
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-mark">K</div>
-
-          <div>
-            <strong>Kusuma</strong>
-            <span>Analytics</span>
-          </div>
-        </div>
-
-        <nav>
-          <a className="active">
-            <LayoutDashboard />
-            Beranda
-          </a>
-
-          <a href="/penjualan">
-            <ShoppingBag />
-            Penjualan
-          </a>
-
-          <a>
-            <Package />
-            Produk
-            <small>soon</small>
-          </a>
-
-          <a>
-            <WalletCards />
-            Keuangan
-            <small>soon</small>
-          </a>
-
-          <a>
-            <Settings />
-            Pengaturan
-            <small>soon</small>
-          </a>
-        </nav>
-
-        <div className="sidebar-note">
-          <b>Dashboard Analitik</b>
-          <p>
-            Data bersumber dari data warehouse Warkop Kusuma.
-          </p>
-        </div>
-      </aside>
+      <Sidebar active="beranda" />
 
       {/* CONTENT */}
       <section className="content">

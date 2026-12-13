@@ -1,14 +1,15 @@
 "use client";
 
-import { CalendarDays, LayoutDashboard, Package, RefreshCw, Settings, ShoppingBag, WalletCards } from "lucide-react";
+import { CalendarDays, RefreshCw } from "lucide-react";
+import { Sidebar } from "@/components/Sidebar";
 import { useEffect, useMemo, useState } from "react";
 import { DiscountImpactChart, QuantityRevenueChart, RefundChart, RevenueContributionChart, SalesTrendChart } from "@/components/Charts";
 
 const money = (value: number) => "Rp " + Number(value || 0).toLocaleString("id-ID", { maximumFractionDigits: 0 });
 const num = (value: number) => Number(value || 0).toLocaleString("id-ID", { maximumFractionDigits: 2 });
 const formatDate = (date: Date) => date.toISOString().slice(0, 10);
-const defaultStart = () => { const now = new Date(); return formatDate(new Date(now.getFullYear(), now.getMonth() - 1, 1)); };
-const defaultEnd = () => { const now = new Date(); return formatDate(new Date(now.getFullYear(), now.getMonth(), 0)); };
+const defaultStart = () => "2026-09-01";
+const defaultEnd = () => "2026-09-30";
 
 type Detail = { date: string; order_no: string; product_name: string; qty: number; revenue: number; payment_type: string };
 type SalesData = { kpi: { revenue: number; transactions: number; qty: number; aov: number; itemsPerTransaction: number; discount: number; discountRate: number }; products: any[]; daily: any[]; discount: { discount: number; grossSales: number }; refunds: { transactions: number; revenue: number; rate: number; products: any[] }; details: Detail[] };
@@ -49,7 +50,7 @@ export default function SalesPage() {
   const discountRate = data?.discount.grossSales ? (data.discount.discount / data.discount.grossSales) * 100 : 0;
   const refundRate = data?.refunds.rate || 0;
 
-  return <main className="shell"><aside className="sidebar"><div className="brand"><div className="brand-mark">K</div><div><strong>Kusuma</strong><span>Analytics</span></div></div><nav><a href="/"><LayoutDashboard />Beranda</a><a className="active"><ShoppingBag />Penjualan</a><a><Package />Produk<small>soon</small></a><a><WalletCards />Keuangan<small>soon</small></a><a><Settings />Pengaturan<small>soon</small></a></nav><div className="sidebar-note"><b>Dashboard Analitik</b><p>Data bersumber dari data warehouse Warkop Kusuma.</p></div></aside>
+  return <main className="shell"><Sidebar active="penjualan" />
     <section className="content"><header className="topbar"><div><div className="eyebrow">WARKOP KUSUMA</div><h1>Penjualan</h1><p>Telusuri transaksi dan nilai penjualan berdasarkan periode.</p></div><button className="icon-button" onClick={load} type="button" aria-label="Refresh data" suppressHydrationWarning><RefreshCw size={18} /></button></header>
       <section className="filter-card"><div className="filter-title"><CalendarDays size={18} />Filter Penjualan</div><div className="filters"><label>Dari<input type="date" value={start} onChange={(event) => setStart(event.target.value)} /></label><label>Sampai<input type="date" min={start} value={end} onChange={(event) => setEnd(event.target.value)} /></label><label>Produk<div className="select-wrap"><select value={product} onChange={(event) => setProduct(event.target.value)} suppressHydrationWarning><option value="">Semua Produk</option>{products.map((item) => <option key={item} value={item}>{item}</option>)}</select></div></label><label>Payment<div className="select-wrap"><select value={payment} onChange={(event) => setPayment(event.target.value)} suppressHydrationWarning><option value="">Semua Payment</option>{payments.map((item) => <option key={item} value={item}>{item}</option>)}</select></div></label></div></section>
       {error && <div className="error">{error}</div>}<section className="kpi-grid"><Kpi title="Revenue Bersih" value={money(data?.kpi.revenue || 0)} accent="blue" /><Kpi title="Transaksi" value={num(data?.kpi.transactions || 0)} accent="red" /><Kpi title="AOV" value={money(data?.kpi.aov || 0)} accent="navy" /><Kpi title="Item / Transaksi" value={num(data?.kpi.itemsPerTransaction || 0)} accent="red" /></section>
