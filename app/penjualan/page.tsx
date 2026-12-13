@@ -8,8 +8,8 @@ import { DiscountImpactChart, QuantityRevenueChart, RefundChart, RevenueContribu
 const money = (value: number) => "Rp " + Number(value || 0).toLocaleString("id-ID", { maximumFractionDigits: 0 });
 const num = (value: number) => Number(value || 0).toLocaleString("id-ID", { maximumFractionDigits: 2 });
 const formatDate = (date: Date) => date.toISOString().slice(0, 10);
-const defaultStart = () => { const now = new Date(); return formatDate(new Date(now.getFullYear(), now.getMonth() - 1, 1)); };
-const defaultEnd = () => { const now = new Date(); return formatDate(new Date(now.getFullYear(), now.getMonth(), 0)); };
+const defaultStart = () => "2026-09-01";
+const defaultEnd = () => "2026-09-30";
 
 type Detail = { date: string; order_no: string; product_name: string; qty: number; revenue: number; payment_type: string };
 type SalesData = { kpi: { revenue: number; transactions: number; qty: number; aov: number; itemsPerTransaction: number; discount: number; discountRate: number }; products: any[]; daily: any[]; discount: { discount: number; grossSales: number }; refunds: { transactions: number; revenue: number; rate: number; products: any[] }; details: Detail[] };

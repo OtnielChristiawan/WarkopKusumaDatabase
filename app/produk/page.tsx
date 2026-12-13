@@ -28,13 +28,11 @@ function formatDate(date: Date) {
 }
 
 function defaultStart() {
-  const now = new Date();
-  return formatDate(new Date(now.getFullYear(), now.getMonth() - 1, 1));
+  return "2026-09-01";
 }
 
 function defaultEnd() {
-  const now = new Date();
-  return formatDate(new Date(now.getFullYear(), now.getMonth(), 0));
+  return "2026-09-30";
 }
 
 type ProductRow = {

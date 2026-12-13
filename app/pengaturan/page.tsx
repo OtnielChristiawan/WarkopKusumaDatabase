@@ -158,7 +158,7 @@ export default function PengaturanPage() {
               <strong>Profit &amp; Margin Produk:</strong> <code>SUM(profit)</code> dan <code>profit / revenue × 100%</code> berdasarkan <code>fact_sales</code> &amp; <code>dim_product</code>.
             </li>
             <li>
-              <strong>Arus Kas (Keuangan):</strong> <code>INCOME</code> dan <code>EXPENSE</code> dari <code>fact_finance</code> yang dikelompokkan berdasarkan kategori dan sub-tipe.
+              <strong>Segmentasi RFM:</strong> Recency (selisih hari dari order terakhir ke tanggal referensi), Frequency (jumlah <code>order_no</code> unik), dan Monetary (<code>SUM(amount + rounded_amount)</code>) pada pelanggan dengan <code>customer_key</code> teridentifikasi.
             </li>
           </ul>
         </section>

@@ -5,14 +5,14 @@ import {
   Package,
   Settings,
   ShoppingBag,
-  WalletCards,
+  Users,
 } from "lucide-react";
 
 export type NavKey =
   | "beranda"
   | "penjualan"
   | "produk"
-  | "keuangan"
+  | "rfm"
   | "pengaturan";
 
 const NAV_ITEMS: {
@@ -24,7 +24,7 @@ const NAV_ITEMS: {
   { key: "beranda", label: "Beranda", href: "/", icon: LayoutDashboard },
   { key: "penjualan", label: "Penjualan", href: "/penjualan", icon: ShoppingBag },
   { key: "produk", label: "Produk", href: "/produk", icon: Package },
-  { key: "keuangan", label: "Keuangan", href: "/keuangan", icon: WalletCards },
+  { key: "rfm", label: "Analisis RFM", href: "/rfm", icon: Users },
   { key: "pengaturan", label: "Pengaturan", href: "/pengaturan", icon: Settings },
 ];
 

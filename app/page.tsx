@@ -61,29 +61,11 @@ function formatDate(date: Date) {
 }
 
 function ds() {
-  const now = new Date();
-
-  // Tanggal 1 pada bulan sebelumnya
-  return formatDate(
-    new Date(
-      now.getFullYear(),
-      now.getMonth() - 1,
-      1
-    )
-  );
+  return "2026-09-01";
 }
 
 function de() {
-  const now = new Date();
-
-  // Hari terakhir pada bulan sebelumnya
-  return formatDate(
-    new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      0
-    )
-  );
+  return "2026-09-30";
 }
 
 export default function Home() {

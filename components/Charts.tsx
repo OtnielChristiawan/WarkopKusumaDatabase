@@ -483,51 +483,38 @@ export function CategoryTrendChart({ data }: { data: any[] }) {
 }
 
 // ============================================================
-// KEUANGAN CHARTS
+// RFM ANALYTICS CHARTS
 // ============================================================
 
-export function CashflowTrendChart({ data }: { data: any[] }) {
-  if (!data.length) return <div className="empty-chart">Belum ada data arus kas pada periode ini.</div>;
-  return (
-    <ResponsiveContainer width="100%" height={300}>
-      <ComposedChart data={data} margin={{ top: 10, right: 16, left: 4, bottom: 4 }}>
-        <CartesianGrid strokeDasharray="3 3" vertical={false} />
-        <XAxis dataKey="date" tick={{ fontSize: 10 }} />
-        <YAxis tickFormatter={(v) => `${Math.round(Number(v) / 1_000_000)}jt`} />
-        <Tooltip formatter={(v: any, name: any) => [money(v), name]} />
-        <Legend />
-        <Bar dataKey="income" name="Pemasukan" fill={BLUE} radius={[4, 4, 0, 0]} />
-        <Bar dataKey="expense" name="Pengeluaran" fill={RED} radius={[4, 4, 0, 0]} />
-        <Line type="monotone" dataKey="net" name="Net Cashflow" stroke={NAVY} strokeWidth={2} dot={false} />
-      </ComposedChart>
-    </ResponsiveContainer>
-  );
-}
-
-export function ExpenseCategoryChart({ data }: { data: any[] }) {
-  if (!data.length) return <div className="empty-chart">Belum ada data pengeluaran pada periode ini.</div>;
+export function RfmSegmentBarChart({ data }: { data: any[] }) {
+  if (!data.length) return <div className="empty-chart">Belum ada data segmen RFM pada periode ini.</div>;
   return (
     <ResponsiveContainer width="100%" height={290}>
-      <BarChart data={data} layout="vertical" margin={{ top: 5, right: 18, left: 8, bottom: 5 }}>
-        <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-        <XAxis type="number" tickFormatter={(v) => `${Math.round(Number(v) / 1_000_000)}jt`} />
-        <YAxis type="category" dataKey="category" width={120} tick={{ fontSize: 11 }} />
-        <Tooltip formatter={(v: any) => [money(v), "Pengeluaran"]} />
-        <Bar dataKey="total" name="Pengeluaran" fill={RED} radius={[0, 5, 5, 0]} />
+      <BarChart data={data} margin={{ top: 10, right: 16, left: 4, bottom: 10 }}>
+        <CartesianGrid strokeDasharray="3 3" vertical={false} />
+        <XAxis dataKey="segment" tick={{ fontSize: 10 }} />
+        <YAxis allowDecimals={false} />
+        <Tooltip
+          formatter={(v: any, name: any) => [
+            name === "Jumlah Pelanggan" ? `${Number(v)} pelanggan` : money(v),
+            name,
+          ]}
+        />
+        <Bar dataKey="customer_count" name="Jumlah Pelanggan" fill={BLUE} radius={[6, 6, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );
 }
 
-export function IncomeSourceChart({ data }: { data: any[] }) {
-  if (!data.length) return <div className="empty-chart">Belum ada data pemasukan pada periode ini.</div>;
+export function RfmRevenuePieChart({ data }: { data: any[] }) {
+  if (!data.length) return <div className="empty-chart">Belum ada data kontribusi segmen pada periode ini.</div>;
   return (
     <ResponsiveContainer width="100%" height={290}>
       <PieChart>
         <Pie
           data={data}
-          dataKey="total"
-          nameKey="category"
+          dataKey="total_revenue"
+          nameKey="segment"
           cx="50%"
           cy="48%"
           innerRadius={65}
@@ -535,7 +522,7 @@ export function IncomeSourceChart({ data }: { data: any[] }) {
           paddingAngle={3}
         >
           {data.map((_: any, i: number) => (
-            <Cell key={`inc-${i}`} fill={P[i % P.length]} />
+            <Cell key={`rfm-${i}`} fill={P[i % P.length]} />
           ))}
         </Pie>
         <Tooltip formatter={(v: any) => money(v)} />
@@ -545,16 +532,49 @@ export function IncomeSourceChart({ data }: { data: any[] }) {
   );
 }
 
-export function VoucherDiscountChart({ data }: { data: any[] }) {
-  if (!data.length) return <div className="empty-chart">Belum ada data voucher diskon pada periode ini.</div>;
+export function RfmScatterChart({ data }: { data: any[] }) {
+  if (!data.length) return <div className="empty-chart">Belum ada data pelanggan pada periode ini.</div>;
+  return (
+    <ResponsiveContainer width="100%" height={300}>
+      <ScatterChart margin={{ top: 10, right: 18, left: 6, bottom: 8 }}>
+        <CartesianGrid strokeDasharray="3 3" />
+        <XAxis type="number" dataKey="recency_days" name="Recency (Hari)" unit=" hr" />
+        <YAxis
+          type="number"
+          dataKey="monetary"
+          name="Monetary"
+          tickFormatter={(v) => `${(Number(v) / 1_000_000).toFixed(1)}jt`}
+        />
+        <ZAxis type="number" dataKey="frequency" range={[50, 320]} />
+        <Tooltip
+          content={({ active, payload }) =>
+            active && payload?.length ? (
+              <div className="chart-tooltip">
+                <strong>{payload[0].payload.customer_name}</strong>
+                <span>Segmen: {payload[0].payload.segment} (Skor {payload[0].payload.rfm_code})</span>
+                <span>Recency: {payload[0].payload.recency_days} hari lalu</span>
+                <span>Frequency: {payload[0].payload.frequency} transaksi</span>
+                <span>Monetary: {money(payload[0].payload.monetary)}</span>
+              </div>
+            ) : null
+          }
+        />
+        <Scatter name="Pelanggan" data={data} fill={RED} />
+      </ScatterChart>
+    </ResponsiveContainer>
+  );
+}
+
+export function RfmAvgMetricsChart({ data }: { data: any[] }) {
+  if (!data.length) return <div className="empty-chart">Belum ada data metrik segmen pada periode ini.</div>;
   return (
     <ResponsiveContainer width="100%" height={290}>
-      <BarChart data={data} layout="vertical" margin={{ top: 5, right: 18, left: 8, bottom: 5 }}>
+      <BarChart data={data} layout="vertical" margin={{ top: 5, right: 18, left: 10, bottom: 5 }}>
         <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-        <XAxis type="number" tickFormatter={(v) => `${Math.round(Number(v) / 1_000_000)}jt`} />
-        <YAxis type="category" dataKey="voucher_category" width={120} tick={{ fontSize: 11 }} />
-        <Tooltip formatter={(v: any) => [money(v), "Total Diskon"]} />
-        <Bar dataKey="discount" name="Total Diskon" fill={NAVY} radius={[0, 5, 5, 0]} />
+        <XAxis type="number" tickFormatter={(v) => `${(Number(v) / 1_000_000).toFixed(1)}jt`} />
+        <YAxis type="category" dataKey="segment" width={115} tick={{ fontSize: 11 }} />
+        <Tooltip formatter={(v: any) => [money(v), "Rata-rata Monetary"]} />
+        <Bar dataKey="avg_monetary" name="Rata-rata Monetary" fill={NAVY} radius={[0, 5, 5, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );
